@@ -140,3 +140,41 @@ Tem uma ideia de skill? Veja [como criar uma skill](skills/README.md) e abra um 
 O DIO Agent foi criado para acompanhar você nos Bootcamps e Formações da DIO. A ideia é simples: aprender na era da IA fica mais fácil quando você tem um mentor disponível a qualquer hora.
 
 Bons estudos, e vem com a gente. 🚀
+
+---
+
+## 🛡️ GuardAI — Especialização em Análise de Vulnerabilidades
+
+Este repositório foi evoluído como desafio final do **Bootcamp AWS Cybersecurity da DIO**. O DIO Agent recebeu uma nova skill de análise de vulnerabilidades para atuar como especialista em AppSec: analisa falhas, avalia impacto, probabilidade e severidade, e orienta a correção — sem entregar a solução pronta.
+
+### O que foi adicionado ou alterado
+
+| Arquivo | O que é | Status |
+|---------|---------|--------|
+| `skills/vulnerability-analysis/SKILL.md` | Roteiro que o agente segue ao analisar vulnerabilidades | Novo |
+| `agent/knowledge/security-basics.md` | Conceitos: vulnerabilidade, ameaça, risco, tríade CIA, boas práticas | Novo |
+| `agent/persona.md` | Trecho adicionado sobre atuação como especialista em segurança | Alterado |
+| `AGENTS.md` | Linha da nova skill adicionada à tabela de habilidades | Alterado |
+| `app.py` | Exemplo de código vulnerável (SQL Injection por concatenação) e versão corrigida com placeholders | Novo |
+
+### Como rodar o agente
+
+1. Abra um terminal dentro desta pasta (o Hermes precisa estar na mesma pasta que o `AGENTS.md`).
+2. Rode:
+   ```bash
+   hermes
+   ```
+3. Peça uma análise de vulnerabilidade, por exemplo:
+   > "Tenho um `app.py` com login que monta SQL concatenando a entrada do usuário. Pode me ajudar a analisar?"
+
+O agente deve iniciar pedindo contexto antes de qualquer dica.
+
+### Evidências de teste
+
+- O agente identificou corretamente SQL Injection no `app.py`.
+- Explicou a exploração com payloads como `admin' --` e `' OR '1'='1`.
+- Citou técnicas do MITRE ATT&CK (T1190, T1203, T1565).
+- Orientou a correção com placeholders (`?`) sem escrever o código final.
+- Após feedback, passou a pedir contexto antes de sugerir comandos de hardening.
+
+⚠️ **Uso educacional.** O código de exemplo é apenas para estudo em ambiente de laboratório. Não use em produção nem com dados reais.
